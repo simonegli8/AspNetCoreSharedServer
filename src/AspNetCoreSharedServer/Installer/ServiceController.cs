@@ -205,4 +205,6 @@ public abstract class ServiceController
 	public abstract ServiceManager Install(ServiceDescription service);
 	public abstract void Remove(string serviceId);
 	public abstract bool IsInstalled { get; }
+    public abstract Shell Shell { get; set; }
+
 }

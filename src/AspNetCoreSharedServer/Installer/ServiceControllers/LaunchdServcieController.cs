@@ -14,8 +14,8 @@ public class LaunchdServiceController : ServiceController
 {
 	public const string ServicesDirectory = "/Library/LaunchDaemons";
 	public override bool IsInstalled => OSInfo.IsMac;
-	public Shell Shell => Shell.Standard;
-	string ServiceFile(string serviceId) => Path.Combine(ServicesDirectory, $"{serviceId}.plist");
+    public override Shell Shell { get; set; } = Shell.Standard;
+    string ServiceFile(string serviceId) => Path.Combine(ServicesDirectory, $"{serviceId}.plist");
 	public override void SystemReboot() => Shell.Exec("launchctrl reboot");
 	public override IEnumerable<OSService> All()
 	{

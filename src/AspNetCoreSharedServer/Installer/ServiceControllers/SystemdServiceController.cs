@@ -210,5 +210,5 @@ WantedBy=multi-user.target
     }
 
     public override bool IsInstalled => OSInfo.IsSystemd;
-	public Shell Shell => Shell.Default;
+    public override Shell Shell { get; set; } = Shell.Standard;
 }

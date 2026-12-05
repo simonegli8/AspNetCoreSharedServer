@@ -180,10 +180,10 @@ public class WindowsServiceController : ServiceController
             if (!string.IsNullOrEmpty(winService.Group)) cmd += $" group= {Escape(winService.Group)}";
             if (!string.IsNullOrEmpty(winService.Password)) cmd += $" password= {Escape(winService.Password)}";
         }
-        Shell.Standard.Exec(cmd);
+        Shell.Exec(cmd);
         if (!string.IsNullOrEmpty(winService?.Description))
         {
-            Shell.Standard.Exec($"sc.exe description {service.ServiceId} {Escape(winService.Description)}");
+            Shell.Exec($"sc.exe description {service.ServiceId} {Escape(winService.Description)}");
         }
 
         return new ServiceManager(this, service.ServiceId);
@@ -191,17 +191,20 @@ public class WindowsServiceController : ServiceController
 
     public override void Remove(string serviceId)
     {
-        Shell.Standard.Exec($"sc.exe delete {serviceId}");
+        Shell.Exec($"sc.exe delete {serviceId}");
     }
 
-    public override void SystemReboot() => Shell.Standard.Exec("shutdown.exe -r -t 0");
+    public override void SystemReboot() => Shell.Exec("shutdown.exe -r -t 0");
 
     public override void Enable(string serviceId)
     {
-        Shell.Standard.Exec($"sc.exe config {serviceId} start= auto");
+        Shell.Exec($"sc.exe config {serviceId} start= auto");
     }
     public override void Disable(string serviceId)
     {
-        Shell.Standard.Exec($"sc.exe config {serviceId} start= demand");
+        Shell.Exec($"sc.exe config {serviceId} start= demand");
     }
+
+    public override Shell Shell { get; set; } = Shell.Standard;
+
 }
