@@ -1,4 +1,4 @@
-SET PackageVersion=4.2.2
+SET PackageVersion=4.2.3
 SET Configuration=Release
 
 del nupkg\*.nupkg
